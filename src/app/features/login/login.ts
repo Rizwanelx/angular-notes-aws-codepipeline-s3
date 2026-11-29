@@ -1,14 +1,14 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { OidcSecurityService } from 'angular-auth-oidc-client';
 
 @Component({
   selector: 'app-login',
-  templateUrl: './login.html',
+  template: '',
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
   private readonly oidcSecurityService = inject(OidcSecurityService);
 
-  login(): void {
+  ngOnInit(): void {
     this.oidcSecurityService.authorize();
   }
 }
