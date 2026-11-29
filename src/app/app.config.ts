@@ -14,11 +14,11 @@ export const appConfig: ApplicationConfig = {
     provideAuth({
       config: {
         authority: 'https://cognito-idp.ap-south-1.amazonaws.com/ap-south-1_01mKHjn0Y',
-        redirectUrl: 'http://localhost:4200',
+        redirectUrl: 'https://d1ovqobo72b007.cloudfront.net/',
         clientId: '88com5o2fg2b1vrqge85jbf3m',
         scope: 'phone openid email',
         responseType: 'code',
-        postLogoutRedirectUri: 'http://localhost:4200',
+        postLogoutRedirectUri: 'https://d1ovqobo72b007.cloudfront.net/',
       },
     }),
   ],
