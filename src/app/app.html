@@ -1,0 +1,40 @@
+@if (!isAuthenticated()) {
+  <div class="auth-container">
+    <h2>Welcome to Notes App</h2>
+    <p>Please sign in to continue.</p>
+    <button class="btn-login" (click)="login()">Login with Cognito</button>
+  </div>
+} @else {
+  <div class="header">
+    <button class="btn-save" (click)="createNote()">Create</button>
+    <button class="btn-logout" (click)="logout()">Logout</button>
+  </div>
+
+  <!-- <div class="user-info">
+    <strong>Signed in as:</strong>
+    <pre>{{ userData$ | async | json }}</pre>
+  </div> -->
+
+  @if (isLoading()) {
+    <p>Loading notes...</p>
+  } @else if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  } @else {
+    <div class="grid-container">
+      <div class="item"><strong>Title</strong></div>
+      <div class="item"><strong>Content</strong></div>
+      <div class="item"><strong>Created At</strong></div>
+      <div class="item"><strong>Action</strong></div>
+      @for (note of notes(); track note.noteId) {
+        <li class="item">{{ note?.title }}</li>
+        <li class="item">{{ note?.content }}</li>
+        <li class="item">{{ note?.createdAt }}</li>
+        <li class="item">
+          <button class="btn-delete" (click)="deleteNote(note.noteId)">Delete</button>
+        </li>
+      } @empty {
+        <li>No notes returned from the API.</li>
+      }
+    </div>
+  }
+}

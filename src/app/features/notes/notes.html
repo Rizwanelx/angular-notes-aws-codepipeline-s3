@@ -1,0 +1,90 @@
+<nav class="navbar">
+  <div class="navbar-brand">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+      <polyline points="14 2 14 8 20 8"/>
+      <line x1="16" y1="13" x2="8" y2="13"/>
+      <line x1="16" y1="17" x2="8" y2="17"/>
+    </svg>
+    Notes App
+  </div>
+  <div class="navbar-actions">
+    <button class="btn btn-primary" (click)="createNote()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+      </svg>
+      New Note
+    </button>
+    <button class="btn btn-ghost" (click)="logout()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+        <polyline points="16 17 21 12 16 7"/>
+        <line x1="21" y1="12" x2="9" y2="12"/>
+      </svg>
+      Logout
+    </button>
+  </div>
+</nav>
+
+<div class="page">
+  @if (userData$ | async; as userData) {
+    <div class="user-card">
+      <div class="user-avatar">{{ (userData.userData?.email || 'U')[0].toUpperCase() }}</div>
+      <div class="user-details">
+        <div class="user-email">{{ userData.userData?.email }}</div>
+        <div class="user-label">{{ userData.userData?.username }}</div>
+      </div>
+      <span class="user-badge">
+        <svg width="8" height="8" viewBox="0 0 8 8" fill="#16a34a"><circle cx="4" cy="4" r="4"/></svg>
+        Active
+      </span>
+    </div>
+  }
+
+  @if (isLoading()) {
+    <div class="state-message">
+      <div class="spinner"></div>
+      <p>Loading notes…</p>
+    </div>
+  } @else if (errorMessage()) {
+    <div class="state-message error-state">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      <p>{{ errorMessage() }}</p>
+    </div>
+  } @else if (notes().length === 0) {
+    <div class="state-message">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+      </svg>
+      <p>No notes yet. Create your first one!</p>
+    </div>
+  } @else {
+    <div class="notes-card">
+      <table class="notes-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Content</th>
+            <th>Created At</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (note of notes(); track note.noteId) {
+            <tr>
+              <td class="note-title">{{ note?.title }}</td>
+              <td class="note-content">{{ note?.content }}</td>
+              <td class="note-date">{{ note?.createdAt | date:'MMM d, y, h:mm a' }}</td>
+              <td>
+                <button class="btn btn-danger" (click)="deleteNote(note.noteId)">Delete</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
