@@ -5,6 +5,7 @@ import { OidcSecurityService } from 'angular-auth-oidc-client';
 
 // Replace with your Cognito Hosted UI domain, e.g.:
 // https://your-app.auth.ap-south-1.amazoncognito.com
+
 const COGNITO_DOMAIN = 'https://ap-south-101mkhjn0y.auth.ap-south-1.amazoncognito.com';
 const CLIENT_ID = '88com5o2fg2b1vrqge85jbf3m';
 const LOGOUT_URI = 'https://d1ovqobo72b007.cloudfront.net/';
