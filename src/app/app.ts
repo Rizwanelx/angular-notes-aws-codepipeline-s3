@@ -16,8 +16,9 @@ export class App implements OnInit {
       console.warn('authenticated: ', isAuthenticated);
       if (isAuthenticated) {
         this.router.navigateByUrl('/notes');
+      } else {
+        this.router.navigateByUrl('/');
       }
-      // unauthenticated users stay on the current route (home page by default)
     });
   }
 }
